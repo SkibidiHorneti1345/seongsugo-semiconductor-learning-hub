@@ -1,0 +1,355 @@
+.logic-container {
+  padding: 2rem;
+  border-radius: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.logic-container .sim-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .logic-container .sim-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.logic-visualizer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.logic-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.logic-container .visualizer-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-glass);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circuit-svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin-top: 1rem;
+}
+
+/* Circuit SVG Styling */
+.wire {
+  stroke: var(--text-secondary);
+  stroke-width: 4;
+  transition: stroke 0.3s ease;
+}
+
+.wire.high {
+  stroke: var(--color-primary);
+  filter: drop-shadow(0 0 4px var(--color-primary));
+}
+
+.wire.low {
+  stroke: var(--text-muted);
+}
+
+.node {
+  fill: var(--text-secondary);
+}
+
+.t-body {
+  fill: transparent;
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.t-body.pmos {
+  stroke: #ec4899;
+}
+
+.t-body.nmos {
+  stroke: #3b82f6;
+}
+
+.t-body.active {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke-width: 3;
+}
+
+.t-body.pmos.active {
+  fill: rgba(236, 72, 153, 0.2);
+  filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.5));
+}
+
+.t-body.nmos.active {
+  fill: rgba(59, 130, 246, 0.2);
+  filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5));
+}
+
+.t-gate {
+  fill: var(--bg-secondary);
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.t-gate.on {
+  stroke: var(--color-primary);
+  fill: var(--color-primary);
+}
+
+.lbl-vdd, .lbl-gnd {
+  font-family: 'Inter', system-ui;
+  font-weight: 600;
+  font-size: 14px;
+  fill: var(--text-primary);
+}
+
+.lbl-vdd {
+  fill: #ef4444; /* red for VDD */
+}
+
+.lbl-gnd {
+  fill: #64748b; /* slate for GND */
+}
+
+.lbl-in, .lbl-out {
+  font-family: 'Inter', system-ui;
+  font-weight: bold;
+  font-size: 16px;
+  fill: var(--text-primary);
+  transition: fill 0.3s ease;
+}
+
+.lbl-out.high {
+  fill: var(--color-primary);
+}
+
+.lbl-out.low {
+  fill: var(--text-muted);
+}
+
+.t-lbl {
+  font-family: 'Inter', system-ui;
+  font-size: 12px;
+  fill: var(--text-secondary);
+}
+
+/* Controls Styling */
+.input-toggles {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-glass);
+  padding: 1.5rem;
+  border-radius: 1rem;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.toggle-row:last-child {
+  margin-bottom: 0;
+}
+
+.toggle-lbl {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn-toggle {
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-toggle.high {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border-color: #10b981;
+}
+
+.btn-toggle.low {
+  background: rgba(100, 116, 139, 0.15);
+  color: #94a3b8;
+  border-color: #64748b;
+}
+
+.btn-toggle:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+.output-metric {
+  background: rgba(255,255,255,0.05);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.color-gray {
+  color: var(--text-muted);
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+/* Interactive SVG Elements */
+.interactive-input {
+  cursor: pointer;
+}
+
+.interactive-input:hover .lbl-in {
+  filter: brightness(1.5);
+  font-size: 17px;
+}
+
+.interactive-input:hover .click-hint {
+  opacity: 0.3;
+}
+
+.click-hint {
+  fill: var(--color-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.interactive-hint {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.8rem;
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.relative-card {
+  position: relative;
+}
+
+/* Electron Flow Animation */
+.e-flow {
+  fill: #f59e0b; /* Amber for electrons/current */
+  filter: drop-shadow(0 0 4px #f59e0b);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: 1.2s;
+}
+
+.e-flow.path-y {
+  animation-name: flowY;
+}
+
+@keyframes flowY {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(30px); opacity: 0; }
+}
+
+/* Truth Table */
+.truth-table-card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.truth-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.25rem;
+  margin-top: 1rem;
+}
+
+.truth-table th {
+  padding: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.truth-table td {
+  padding: 0.75rem;
+  text-align: center;
+  background: rgba(255,255,255,0.02);
+  font-family: 'Inter', system-ui;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.truth-table tr {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.truth-table tr:hover td {
+  background: rgba(255,255,255,0.08);
+}
+
+.truth-table tr:active {
+  transform: scale(0.98);
+}
+
+.truth-table tr:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.truth-table tr.active-row td {
+  background: rgba(16, 185, 129, 0.15);
+  border-top: 1px solid rgba(16, 185, 129, 0.3);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.truth-table tr.active-row td:first-child {
+  border-left: 1px solid rgba(16, 185, 129, 0.3);
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+}
+
+.truth-table tr.active-row td:last-child {
+  border-right: 1px solid rgba(16, 185, 129, 0.3);
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.high-text { color: #10b981; }
+.low-text { color: #64748b; }
+.out-high { color: var(--color-cyan); filter: drop-shadow(0 0 4px var(--color-cyan)); }
+.out-low { color: var(--text-muted); }

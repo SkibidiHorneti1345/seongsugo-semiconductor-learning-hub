@@ -1,0 +1,178 @@
+.mosfet-container {
+  padding: 24px;
+  margin-bottom: 30px;
+}
+
+.mosfet-container .sim-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.mosfet-visualizer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mosfet-svg {
+  width: 100%;
+  max-height: 240px;
+}
+
+.substrate-bg {
+  fill: rgba(236, 72, 153, 0.04);
+  stroke: rgba(236, 72, 153, 0.15);
+  stroke-width: 1;
+}
+
+.well-n {
+  fill: rgba(6, 182, 212, 0.15);
+  stroke: var(--color-cyan);
+  stroke-width: 1.5;
+}
+
+.well-lbl {
+  fill: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: bold;
+  text-anchor: middle;
+}
+
+.contact-metal {
+  fill: #334155;
+  stroke: #475569;
+  stroke-width: 1.5;
+}
+
+.oxide-glass {
+  fill: rgba(255, 255, 255, 0.07);
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+
+.oxide-lbl {
+  fill: var(--text-muted);
+  font-size: 9px;
+  font-family: var(--font-display);
+  text-anchor: middle;
+}
+
+.contact-lbl {
+  fill: var(--text-secondary);
+  font-size: 9px;
+  font-family: var(--font-display);
+  text-anchor: middle;
+}
+
+.mosfet-depletion {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-dasharray: 2, 2;
+  transition: height 0.2s ease;
+}
+
+.inversion-channel {
+  fill: var(--color-cyan-glow);
+  stroke: var(--color-cyan);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 5px var(--color-cyan-glow));
+  transition: all 0.15s linear;
+}
+
+/* Electron flow inside channel */
+@keyframes driftRight {
+  0% {
+    transform: translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(290px);
+    opacity: 0;
+  }
+}
+
+.e-flow {
+  fill: var(--color-amber);
+  filter: drop-shadow(0 0 3px var(--color-amber-glow));
+  animation: driftRight 1.5s linear infinite;
+}
+
+.substrate-lbl {
+  fill: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.pinch-off-lbl {
+  fill: #ef4444;
+  font-size: 10px;
+  font-family: var(--font-display);
+}
+
+.pinch-arrow {
+  stroke: #ef4444;
+  stroke-width: 1;
+  stroke-dasharray: 2, 2;
+}
+
+/* Graphs */
+.mosfet-graphs {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.graph-svg {
+  width: 100%;
+  max-width: 200px;
+  max-height: 150px;
+}
+
+.axis-line {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.axis-lbl-x, .axis-lbl-y {
+  fill: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 10px;
+}
+
+.graph-dot {
+  fill: #ef4444;
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.8));
+}
+
+.mosfet-status-card {
+  padding: 16px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.01);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+@media (min-width: 850px) {
+  .mosfet-container .sim-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mosfet-graphs {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .mosfet-visualizer {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mosfet-container .sim-controls {
+    grid-column: 1 / span 2;
+  }
+}

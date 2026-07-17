@@ -1,0 +1,382 @@
+.turing-sim-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  height: 80vh;
+  min-height: 600px;
+}
+
+.turing-sim-body {
+  display: flex;
+  flex: 1;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.sim-toolbox {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid var(--border-glass);
+  border-radius: 1rem;
+}
+
+.toolbox-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.gate-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.dnd-node {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid var(--border-glass);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: grab;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.dnd-node:active {
+  cursor: grabbing;
+}
+
+.dnd-node:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.dnd-node.is-disabled,
+.dnd-node:disabled {
+  cursor: not-allowed;
+  color: rgba(148, 163, 184, 0.48);
+  background: rgba(30, 41, 59, 0.34);
+  border-color: rgba(148, 163, 184, 0.16);
+  opacity: 0.62;
+}
+
+.dnd-node.is-disabled:hover,
+.dnd-node:disabled:hover {
+  color: rgba(148, 163, 184, 0.48);
+  background: rgba(30, 41, 59, 0.34);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.toolbox-instructions {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0.5rem;
+}
+
+.toolbox-instructions p {
+  margin-bottom: 0.5rem;
+}
+
+.turing-flow-container {
+  flex: 1;
+  min-width: 0;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid var(--border-glass);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .turing-sim-wrapper {
+    height: auto;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .turing-sim-body {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .sim-toolbox {
+    width: 100%;
+  }
+
+  .toolbox-instructions {
+    display: none;
+  }
+
+  .sim-toolbox .teaching-card {
+    display: none;
+  }
+
+  .turing-flow-container {
+    width: 100%;
+    height: 430px;
+    min-height: 430px;
+    flex: none;
+  }
+}
+
+/* Custom Node Styles */
+.logic-node {
+  width: 104px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 0.55rem;
+  position: relative;
+  border: 2px solid #475569;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
+  background: rgba(30, 41, 59, 0.92);
+  cursor: grab;
+  user-select: none;
+}
+
+.logic-node:hover {
+  border-color: #94a3b8;
+  background: rgba(40, 54, 78, 0.96);
+}
+
+.gate-io {
+  border-color: #64748b;
+  background: rgba(30, 41, 59, 0.96);
+}
+
+.gate-seq {
+  border-color: #64748b;
+  background: rgba(30, 41, 59, 0.96);
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.node-title {
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.val-indicator {
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: bold;
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.18);
+  border: 0;
+  padding: 0;
+}
+
+.input-value-button {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.input-value-button:hover,
+.input-value-button:focus-visible {
+  outline: 2px solid #f8fafc;
+  outline-offset: 2px;
+}
+
+.status-dot {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 0;
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+.port-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input-port {
+  left: 0;
+}
+
+.output-port {
+  right: 0;
+}
+
+.port-label-in {
+  position: absolute;
+  right: 14px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+.port-label-out {
+  position: absolute;
+  left: 14px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+.node-handle {
+  width: 12px;
+  height: 12px;
+  background-color: #94a3b8;
+  border: 2px solid #111827;
+  transition: all 0.2s ease;
+  pointer-events: all;
+}
+
+/* Giant invisible hit box for easier wiring */
+.node-handle::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  bottom: -16px;
+  left: -16px;
+  right: -16px;
+  background: transparent;
+}
+
+.node-handle:hover {
+  background-color: #7dd3fc;
+  transform: scale(1.45);
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.85);
+}
+
+.react-flow__handle-left {
+  left: -15px;
+}
+
+.react-flow__handle-right {
+  right: -15px;
+}
+
+.logic-node.is-high {
+  border-color: rgba(16, 185, 129, 0.95);
+}
+
+.logic-node.is-unknown {
+  border-color: rgba(245, 158, 11, 0.95);
+}
+
+/* React Flow Theming */
+.react-flow__node.selected .logic-node {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.react-flow__edge-path {
+  stroke: rgba(148, 163, 184, 0.78);
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 2px rgba(15, 23, 42, 0.9));
+}
+
+.logic-flow-edge-base {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 3;
+  transition: stroke 0.18s ease, stroke-width 0.18s ease, filter 0.18s ease;
+}
+
+.logic-flow-edge.signal-low .logic-flow-edge-base {
+  stroke: rgba(100, 116, 139, 0.74);
+}
+
+.logic-flow-edge.signal-unknown .logic-flow-edge-base {
+  stroke: rgba(245, 158, 11, 0.62);
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.18));
+}
+
+.logic-flow-edge.signal-high .logic-flow-edge-base {
+  stroke: rgba(34, 211, 238, 0.75);
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.24));
+}
+
+.logic-flow-edge-active {
+  fill: none;
+  stroke: #67e8f9;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 18;
+  stroke-dashoffset: 0;
+  opacity: 0.95;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(103, 232, 249, 0.65));
+  animation: signalFlow 0.72s linear infinite;
+}
+
+.logic-flow-edge.is-selected .logic-flow-edge-base {
+  stroke-width: 3.8;
+  stroke: #a5f3fc;
+  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.5));
+}
+
+.logic-flow-edge.is-selected .logic-flow-edge-active {
+  stroke-width: 4.8;
+}
+
+@keyframes signalFlow {
+  to {
+    stroke-dashoffset: -38;
+  }
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #7dd3fc;
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.45));
+}
+
+.react-flow__connection-path {
+  stroke: #7dd3fc;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logic-flow-edge-active {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.72;
+  }
+}
